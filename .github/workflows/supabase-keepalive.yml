@@ -6,6 +6,10 @@
 # The endpoint is the bucketlist app's public join-preview function. It needs no
 # credentials, and an invalid id is fine — a 400 back still proves the project
 # answered, which is the whole point.
+#
+# Catch: GitHub disables scheduled workflows after 60 days without a commit to
+# this repo, and emails a warning first. When that email arrives, push any
+# commit or click "Enable" on the Actions page to reset the clock.
 
 name: Keep Supabase awake
 
