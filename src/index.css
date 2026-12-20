@@ -2,114 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 240 8% 15%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 240 8% 15%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 8% 15%;
-
-    --primary: 217 91% 35%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 240 8% 15%;
-
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 9% 46%;
-
-    --accent: 200 80% 60%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 217 91% 35%;
-
-    --radius: 0.75rem;
-    
-    /* Custom tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(217 91% 35%) 0%, hsl(217 91% 45%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(200 80% 60%) 0%, hsl(200 80% 70%) 100%);
-    --shadow-soft: 0 2px 8px -2px hsl(220 15% 20% / 0.08);
-    --shadow-medium: 0 8px 16px -4px hsl(220 15% 20% / 0.12);
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-paper text-ink font-serif antialiased;
+    font-size: 1.1875rem;
+    line-height: 1.65;
+    overflow-x: hidden;
   }
-
-  .dark {
-    --background: 220 15% 8%;
-    --foreground: 240 5% 96%;
-
-    --card: 220 15% 12%;
-    --card-foreground: 240 5% 96%;
-
-    --popover: 220 15% 12%;
-    --popover-foreground: 240 5% 96%;
-
-    --primary: 217 91% 50%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 220 15% 18%;
-    --secondary-foreground: 240 5% 96%;
-
-    --muted: 220 15% 18%;
-    --muted-foreground: 220 9% 65%;
-
-    --accent: 200 80% 65%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 62.8% 50%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 220 15% 18%;
-    --input: 220 15% 18%;
-    --ring: 217 91% 50%;
-    
-    --shadow-soft: 0 2px 8px -2px hsl(0 0% 0% / 0.3);
-    --shadow-medium: 0 8px 16px -4px hsl(0 0% 0% / 0.4);
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
+  ::selection { @apply bg-ink text-paper; }
+  a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
+@layer components {
+  /* Small-caps section label: "II · Play" */
+  .label { @apply font-serif text-[0.8rem] uppercase tracking-[0.28em] text-muted; }
+  .link { @apply underline decoration-rule hover:decoration-ink transition-colors; }
+}
 
-  body {
-    @apply bg-background text-foreground;
-  }
+/* ---- Gnome: 7 s total. Walk in (0–40%), stop and wave (40–70%), walk out (70–100%). ---- */
+.gnome-track {
+  position: fixed; inset: 0; z-index: 50; pointer-events: none; overflow: hidden;
+}
+.gnome {
+  position: absolute; bottom: 0; left: 50%; height: 85vh;
+  transform: translateX(-50%);
+  animation: gnome-walk 7s linear forwards;
+}
+@keyframes gnome-walk {
+  0%   { transform: translateX(calc(-50vw - 100%)); }
+  40%  { transform: translateX(-50%); }
+  70%  { transform: translateX(-50%); }
+  100% { transform: translateX(50vw); }
+}
+.gnome-body { animation: gnome-bob 0.5s ease-in-out infinite alternate; }
+@keyframes gnome-bob { from { transform: translateY(0); } to { transform: translateY(-2%); } }
+.gnome-arm {
+  transform-origin: 136px 212px; transform-box: view-box;
+  animation: gnome-wave 7s ease-in-out forwards;
+}
+@keyframes gnome-wave {
+  0%, 42%   { transform: rotate(0deg); }
+  46%, 54%, 62% { transform: rotate(-150deg); }
+  50%, 58%, 66% { transform: rotate(-110deg); }
+  70%, 100% { transform: rotate(0deg); }
 }
