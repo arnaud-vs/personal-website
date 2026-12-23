@@ -132,7 +132,7 @@ export default function App() {
         <p className="max-w-3xl leading-relaxed">
           Welcome to my personal website! In my professional life, I love to work on all kinds of challenging
           problems. Currently, I'm very interested in renewable energy and how to integrate this technology in modern
-          power systems. Besides that, I like to work on various side projects that involve software engineering,{" "}
+          power systems, with a focus on forecasting, optimization, and big data analysis. Besides that, I like to work on various side projects that involve software engineering,{" "}
           <A href="#projects">see more here</A>.
         </p>
       </Section>
