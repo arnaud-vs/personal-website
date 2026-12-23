@@ -9,6 +9,7 @@ const SCHOLAR = "https://scholar.google.be/citations?user=VcKw4v8AAAAJ";
 const PAPER_URL = "https://scholar.google.be/citations?view_op=view_citation&user=VcKw4v8AAAAJ&citation_for_view=VcKw4v8AAAAJ:";
 const EEM_2026 = "22nd International Conference on the European Energy Market (EEM)";
 const PAPERS = [
+  { title: "Per-minute Model Predictive Control for Implicit Balancing with Battery Energy Storage Systems", venue: "arXiv preprint", year: 2026, url: "https://arxiv.org/abs/2612.30588" },
   { title: "A review of Imbalance Price Forecasting in Europe: Algorithms, Metrics and the Way Forward", venue: EEM_2026, year: 2026, url: PAPER_URL + "u5HHmVD_uO8C" },
   { title: "Empirical evaluation of Time Series Foundation Models for Day-ahead and Imbalance Electricity Price Forecasting in Belgium", venue: EEM_2026, year: 2026, url: PAPER_URL + "u-x6o8ySG0sC" },
 ];

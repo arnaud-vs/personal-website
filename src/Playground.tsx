@@ -1,4 +1,5 @@
 import { useRef, useState, type PointerEvent } from "react";
+import Gnome from "./Gnome";
 
 const RICKROLL = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
 const SIZE = 72; // px, every shape
@@ -104,39 +105,7 @@ export default function Playground() {
         </a>
       </div>
 
-      {gnome && (
-        <div className="gnome-track" aria-hidden>
-          <svg className="gnome" viewBox="0 0 200 340" onAnimationEnd={(e) => e.animationName === "gnome-walk" && setGnome(false)}>
-            <g className="gnome-body">
-              {/* boots and legs */}
-              <rect x="72" y="292" width="18" height="30" fill="#5a4632" />
-              <rect x="110" y="292" width="18" height="30" fill="#5a4632" />
-              <ellipse cx="76" cy="326" rx="24" ry="11" fill="#2e2219" />
-              <ellipse cx="124" cy="326" rx="24" ry="11" fill="#2e2219" />
-              {/* tunic and belt */}
-              <path d="M64 198 L46 300 L154 300 L136 198 Z" fill="#2f4f7a" />
-              <rect x="48" y="268" width="104" height="12" fill="#3a2a1c" />
-              <rect x="92" y="266" width="16" height="16" fill="none" stroke="#d9a82e" strokeWidth="3" />
-              {/* still arm */}
-              <path d="M64 212 L48 262" stroke="#2f4f7a" strokeWidth="18" strokeLinecap="round" />
-              <circle cx="46" cy="268" r="10" fill="#f2c6a0" />
-              {/* waving arm, pivots at the shoulder (136,212) */}
-              <g className="gnome-arm">
-                <path d="M136 212 L152 262" stroke="#2f4f7a" strokeWidth="18" strokeLinecap="round" />
-                <circle cx="154" cy="268" r="10" fill="#f2c6a0" />
-              </g>
-              {/* face, beard, hat */}
-              <circle cx="100" cy="150" r="30" fill="#f2c6a0" />
-              <path d="M58 148 Q58 236 100 262 Q142 236 142 148 Q122 174 100 170 Q78 174 58 148 Z" fill="#f7f3ea" stroke="#d8cfbf" />
-              <circle cx="87" cy="143" r="3.5" fill="#1c1a17" />
-              <circle cx="113" cy="143" r="3.5" fill="#1c1a17" />
-              <circle cx="100" cy="156" r="11" fill="#e58f7a" />
-              <path d="M100 4 Q118 70 164 130 L36 130 Q82 70 100 4 Z" fill="#b8322a" />
-              <ellipse cx="100" cy="130" rx="66" ry="10" fill="#9e2a23" />
-            </g>
-          </svg>
-        </div>
-      )}
+      {gnome && <Gnome onDone={() => setGnome(false)} />}
     </>
   );
 }

@@ -19,31 +19,3 @@
   .pill { @apply inline-block border border-rule px-2.5 py-1.5 text-sm leading-none text-muted transition-colors hover:border-ink hover:text-ink; }
   .link { @apply underline decoration-rule hover:decoration-ink transition-colors; }
 }
-
-/* ---- Gnome: 7 s total. Walk in (0–40%), stop and wave (40–70%), walk out (70–100%). ---- */
-.gnome-track {
-  position: fixed; inset: 0; z-index: 50; pointer-events: none; overflow: hidden;
-}
-.gnome {
-  position: absolute; bottom: 0; left: 50%; height: 85vh;
-  transform: translateX(-50%);
-  animation: gnome-walk 7s linear forwards;
-}
-@keyframes gnome-walk {
-  0%   { transform: translateX(calc(-50vw - 100%)); }
-  40%  { transform: translateX(-50%); }
-  70%  { transform: translateX(-50%); }
-  100% { transform: translateX(50vw); }
-}
-.gnome-body { animation: gnome-bob 0.5s ease-in-out infinite alternate; }
-@keyframes gnome-bob { from { transform: translateY(0); } to { transform: translateY(-2%); } }
-.gnome-arm {
-  transform-origin: 136px 212px; transform-box: view-box;
-  animation: gnome-wave 7s ease-in-out forwards;
-}
-@keyframes gnome-wave {
-  0%, 42%   { transform: rotate(0deg); }
-  46%, 54%, 62% { transform: rotate(-150deg); }
-  50%, 58%, 66% { transform: rotate(-110deg); }
-  70%, 100% { transform: rotate(0deg); }
-}
