@@ -121,7 +121,7 @@ export default function App() {
       </nav>
 
       <Section id="intro">
-        <p className="max-w-3xl text-[1.05rem] leading-relaxed">
+        <p className="max-w-3xl leading-relaxed">
           Welcome to my personal website! In my professional life, I love to work on all kinds of challenging
           problems. Currently, I'm very interested in renewable energy and how to integrate this technology in modern
           power systems. Besides that, I like to work on various side projects that involve software engineering,{" "}
@@ -134,7 +134,7 @@ export default function App() {
       </Section>
 
       <Section id="career">
-        <ul className="space-y-2 text-2xl font-medium">
+        <ul className="space-y-1 font-medium">
           <li><A href="https://gridual.ai">Gridual</A></li>
           <li><A href={KU_LEUVEN_PROFILE}>KU Leuven</A></li>
         </ul>
@@ -144,7 +144,7 @@ export default function App() {
         <ol className="space-y-6">
           {PAPERS.map((p) => (
             <li key={p.title}>
-              <A href={p.url}><span className="text-xl font-medium">{p.title}</span></A>
+              <A href={p.url}><span className="font-medium">{p.title}</span></A>
               <p className="text-muted">{p.venue}, {p.year}</p>
             </li>
           ))}
@@ -156,8 +156,8 @@ export default function App() {
         <div className="grid gap-10 md:grid-cols-3">
           {PROJECTS.map((p) => (
             <article key={p.name}>
-              <h3 className="text-2xl font-medium">{p.name}</h3>
-              <p className="mt-2">{p.text}</p>
+              <h3 className="font-medium">{p.name}</h3>
+              <p className="mt-1">{p.text}</p>
               <p className="label mt-3 space-x-4">
                 {p.links.length
                   ? p.links.map(([label, href]) => <A key={href} href={href}>{label}</A>)
@@ -176,7 +176,7 @@ export default function App() {
         <p className="mb-8 text-muted">Since you made it all the way to the end, here is an inspirational quote:</p>
         <div className="flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
           <figure>
-            <blockquote className="text-[1.3rem] font-light leading-snug md:text-[1.65rem] [&>span]:block md:[&>span]:whitespace-nowrap">
+            <blockquote className="leading-relaxed [&>span]:block md:[&>span]:whitespace-nowrap">
               <span>“In the end we will conserve only what we love;</span>
               <span>we will love only what we understand;</span>
               <span>and we will understand only what we are taught.”</span>
@@ -184,8 +184,8 @@ export default function App() {
             <figcaption className="label mt-6">Baba Dioum, 1968</figcaption>
           </figure>
           {/* ponytail: no freely licensed photo of Dioum exists; swap this plate for an <img> once you have one */}
-          <div className="flex aspect-[4/5] w-52 shrink-0 flex-col items-center justify-center border border-ink text-center">
-            <span className="text-5xl font-light">BD</span>
+          <div className="flex aspect-[4/5] w-36 shrink-0 flex-col items-center justify-center border border-ink text-center">
+            <span className="text-2xl font-light">BD</span>
             <span className="label mt-3 leading-snug">Baba Dioum<br />Senegalese forester<br />b. 1937</span>
           </div>
         </div>

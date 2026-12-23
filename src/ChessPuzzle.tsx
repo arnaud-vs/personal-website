@@ -96,7 +96,7 @@ export default function ChessPuzzle() {
         )}
       </div>
       <div>
-        <p className="text-xl" aria-live="polite">{status}</p>
+        <p aria-live="polite">{status}</p>
         <button onClick={() => reset()} className="label link mt-6 cursor-pointer">Reset the board</button>
       </div>
     </div>
