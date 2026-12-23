@@ -49,7 +49,7 @@ export default function Playground() {
 
   return (
     <>
-      <div ref={box} onPointerMove={onMove} className="relative h-72 select-none">
+      <div ref={box} onPointerMove={onMove} className="relative h-48 select-none">
         <button aria-label="Spin the page" onClick={spin} className={shapeButton} style={{ left: "12.5%", top: "50%" }}>
           <svg width={SIZE} height={SIZE} viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#b23a2f" /></svg>
         </button>

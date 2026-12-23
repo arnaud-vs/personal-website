@@ -17,6 +17,7 @@
 @layer components {
   /* Small-caps section label: "II · Play" */
   .label { @apply font-serif text-[0.8rem] uppercase tracking-[0.28em] text-muted; }
+  .pill { @apply inline-block border border-rule px-2.5 py-1.5 text-[0.72rem] uppercase leading-none tracking-[0.1em] text-muted transition-colors hover:border-ink hover:text-ink; }
   .link { @apply underline decoration-rule hover:decoration-ink transition-colors; }
 }
 
