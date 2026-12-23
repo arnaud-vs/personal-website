@@ -4,6 +4,35 @@ const RICKROLL = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
 const SIZE = 56; // px, every shape
 const FLEE_RADIUS = 120; // px from the square's centre that makes it run
 
+// Blend a #rrggbb colour toward white (t > 0) or black (t < 0).
+const shade = (hex: string, t: number) =>
+  "#" + [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16);
+    return Math.round(t > 0 ? c + (255 - c) * t : c * (1 + t)).toString(16).padStart(2, "0");
+  }).join("");
+
+type Paint = { fill: string; stroke: string; strokeWidth: number; strokeLinejoin: "round" };
+
+/** A shape filled with a light-to-deep gradient of `color`, edged in a darker gradient of it. */
+function Gem({ id, color, children }: { id: string; color: string; children: (paint: Paint) => JSX.Element }) {
+  return (
+    <svg width={SIZE} height={SIZE} viewBox="0 0 56 56">
+      <defs>
+        <linearGradient id={`${id}-fill`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={shade(color, 0.45)} />
+          <stop offset="0.55" stopColor={color} />
+          <stop offset="1" stopColor={shade(color, -0.25)} />
+        </linearGradient>
+        <linearGradient id={`${id}-edge`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={shade(color, -0.15)} />
+          <stop offset="1" stopColor={shade(color, -0.55)} />
+        </linearGradient>
+      </defs>
+      {children({ fill: `url(#${id}-fill)`, stroke: `url(#${id}-edge)`, strokeWidth: 3.5, strokeLinejoin: "round" })}
+    </svg>
+  );
+}
+
 const shapeButton =
   "absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink";
 
@@ -51,13 +80,13 @@ export default function Playground() {
     <>
       <div ref={box} onPointerMove={onMove} className="relative h-48 select-none">
         <button aria-label="Spin the page" onClick={spin} className={shapeButton} style={{ left: "12.5%", top: "50%" }}>
-          <svg width={SIZE} height={SIZE} viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#b23a2f" /></svg>
+          <Gem id="red" color="#b23a2f">{(p) => <circle cx="28" cy="28" r="24" {...p} />}</Gem>
         </button>
 
         <button aria-label="Summon the gnome" onClick={() => setGnome(true)} className={shapeButton} style={{ left: "37.5%", top: "50%" }}>
-          <svg width={SIZE} height={SIZE} viewBox="0 0 56 56">
-            <polygon fill="#d9a82e" points="28,2 34.5,19.5 53,20 38.5,31.5 43.5,50 28,39.5 12.5,50 17.5,31.5 3,20 21.5,19.5" />
-          </svg>
+          <Gem id="yellow" color="#d9a82e">
+            {(p) => <polygon points="28,3 34.5,20 52,20.5 38.5,31.5 43,49 28,39 13,49 17.5,31.5 4,20.5 21.5,20" {...p} />}
+          </Gem>
         </button>
 
         {/* ponytail: unclickable by design. Pointer, touch and keyboard all just make it run. */}
@@ -68,11 +97,11 @@ export default function Playground() {
           className="absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-[left,top] duration-200 ease-out"
           style={{ left: `${square.x}%`, top: `${square.y}%` }}
         >
-          <svg width={SIZE} height={SIZE} viewBox="0 0 56 56"><rect x="4" y="4" width="48" height="48" fill="#3f7a4f" /></svg>
+          <Gem id="green" color="#3f7a4f">{(p) => <rect x="5" y="5" width="46" height="46" rx="2" {...p} />}</Gem>
         </button>
 
         <a href={RICKROLL} target="_blank" rel="noreferrer" aria-label="A surprise" className={shapeButton} style={{ left: "87.5%", top: "50%" }}>
-          <svg width={SIZE} height={SIZE} viewBox="0 0 56 56"><polygon fill="#6b3f8f" points="28,1 55,28 28,55 1,28" /></svg>
+          <Gem id="purple" color="#6b3f8f">{(p) => <polygon points="28,3 53,28 28,53 3,28" {...p} />}</Gem>
         </a>
       </div>
 
