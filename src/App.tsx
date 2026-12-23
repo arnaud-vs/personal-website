@@ -121,7 +121,7 @@ export default function App() {
       </nav>
 
       <Section id="intro">
-        <p className="max-w-4xl text-[1.4rem] font-light leading-snug md:text-[1.75rem]">
+        <p className="max-w-3xl text-[1.05rem] leading-relaxed">
           Welcome to my personal website! In my professional life, I love to work on all kinds of challenging
           problems. Currently, I'm very interested in renewable energy and how to integrate this technology in modern
           power systems. Besides that, I like to work on various side projects that involve software engineering,{" "}
