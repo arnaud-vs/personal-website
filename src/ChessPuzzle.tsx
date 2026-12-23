@@ -4,7 +4,8 @@ import { Chess, type Square } from "chess.js";
 // White to move, mate in two. Unique key: 1. Rxf7+ (verified with a brute-force search).
 const START = "6rk/5p1p/5R2/4B3/8/8/7P/7K w - - 0 1";
 const FILES = "abcdefgh";
-const GLYPH: Record<string, string> = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
+// U+FE0E asks for the plain text glyph: iOS otherwise draws ♟ as a colour emoji.
+const GLYPH: Record<string, string> = { k: "♚\uFE0E", q: "♛\uFE0E", r: "♜\uFE0E", b: "♝\uFE0E", n: "♞\uFE0E", p: "♟\uFE0E" };
 
 const hasMateInOne = (g: Chess) =>
   g.moves().some((m) => { g.move(m); const mate = g.isCheckmate(); g.undo(); return mate; });
@@ -66,7 +67,7 @@ export default function ChessPuzzle() {
 
   return (
     <div className="grid gap-10 md:grid-cols-[minmax(0,26rem)_1fr] md:items-end">
-      <div className="grid grid-cols-8 border border-ink">
+      <div className="grid touch-manipulation grid-cols-8 border border-ink">
         {board.flatMap((row, r) =>
           row.map((piece, f) => {
             const sq = `${FILES[f]}${8 - r}` as Square;
