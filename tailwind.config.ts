@@ -11,10 +11,7 @@ export default {
         rule: "#d8cfbf",
         oxblood: "#7a2e2a",
       },
-      fontFamily: {
-        display: ['"Cormorant Garamond"', "Georgia", "serif"],
-        serif: ['"EB Garamond"', "Georgia", "serif"],
-      },
+      fontFamily: { sans: ["Manrope", "system-ui", "sans-serif"] },
     },
   },
 } satisfies Config;

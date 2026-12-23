@@ -5,8 +5,8 @@
 @layer base {
   html { scroll-behavior: smooth; }
   body {
-    @apply bg-paper text-ink font-serif antialiased;
-    font-size: 1.1875rem;
+    @apply bg-paper text-ink antialiased;
+    font-size: 1.0625rem;
     line-height: 1.65;
     overflow-x: hidden;
   }
@@ -16,8 +16,8 @@
 
 @layer components {
   /* Small-caps section label: "II · Play" */
-  .label { @apply font-serif text-[0.8rem] uppercase tracking-[0.28em] text-muted; }
-  .pill { @apply inline-block border border-rule px-2.5 py-1.5 text-[0.72rem] uppercase leading-none tracking-[0.1em] text-muted transition-colors hover:border-ink hover:text-ink; }
+  .label { @apply text-[0.72rem] font-medium uppercase tracking-[0.18em] text-muted; }
+  .pill { @apply inline-block border border-rule px-2 py-1.5 text-[0.7rem] uppercase leading-none tracking-[0.05em] text-muted transition-colors hover:border-ink hover:text-ink; }
   .link { @apply underline decoration-rule hover:decoration-ink transition-colors; }
 }
 
