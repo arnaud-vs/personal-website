@@ -1,7 +1,7 @@
 import { useRef, useState, type PointerEvent } from "react";
 
 const RICKROLL = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
-const SIZE = 56; // px, every shape
+const SIZE = 72; // px, every shape
 const FLEE_RADIUS = 120; // px from the square's centre that makes it run
 
 // Blend a #rrggbb colour toward white (t > 0) or black (t < 0).
@@ -13,15 +13,14 @@ const shade = (hex: string, t: number) =>
 
 type Paint = { fill: string; stroke: string; strokeWidth: number; strokeLinejoin: "round" };
 
-/** A shape filled with a light-to-deep gradient of `color`, edged in a darker gradient of it. */
+/** A matte shape: `color` deepening slightly toward the bottom-right, edged in a darker gradient of it. */
 function Gem({ id, color, children }: { id: string; color: string; children: (paint: Paint) => JSX.Element }) {
   return (
     <svg width={SIZE} height={SIZE} viewBox="0 0 56 56">
       <defs>
         <linearGradient id={`${id}-fill`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor={shade(color, 0.45)} />
-          <stop offset="0.55" stopColor={color} />
-          <stop offset="1" stopColor={shade(color, -0.25)} />
+          <stop offset="0" stopColor={color} />
+          <stop offset="1" stopColor={shade(color, -0.2)} />
         </linearGradient>
         <linearGradient id={`${id}-edge`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor={shade(color, -0.15)} />
