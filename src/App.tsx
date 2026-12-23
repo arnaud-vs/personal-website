@@ -174,21 +174,14 @@ export default function App() {
 
       <Section id="quote">
         <p className="mb-8 text-muted">Since you made it all the way to the end, here is an inspirational quote:</p>
-        <div className="flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
-          <figure>
-            <blockquote className="leading-relaxed [&>span]:block md:[&>span]:whitespace-nowrap">
-              <span>“In the end we will conserve only what we love;</span>
-              <span>we will love only what we understand;</span>
-              <span>and we will understand only what we are taught.”</span>
-            </blockquote>
-            <figcaption className="label mt-6">Baba Dioum, 1968</figcaption>
-          </figure>
-          {/* ponytail: no freely licensed photo of Dioum exists; swap this plate for an <img> once you have one */}
-          <div className="flex aspect-[4/5] w-36 shrink-0 flex-col items-center justify-center border border-ink text-center">
-            <span className="text-2xl font-light">BD</span>
-            <span className="label mt-3 leading-snug">Baba Dioum<br />Senegalese forester<br />b. 1937</span>
-          </div>
-        </div>
+        <figure>
+          <blockquote className="leading-relaxed [&>span]:block md:[&>span]:whitespace-nowrap">
+            <span>“In the end we will conserve only what we love;</span>
+            <span>we will love only what we understand;</span>
+            <span>and we will understand only what we are taught.”</span>
+          </blockquote>
+          <figcaption className="label mt-6">Baba Dioum, 1968</figcaption>
+        </figure>
       </Section>
 
       <Section id="llm">
