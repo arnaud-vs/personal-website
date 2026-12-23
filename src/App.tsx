@@ -13,11 +13,11 @@ const PAPERS = [
   { title: "Empirical evaluation of Time Series Foundation Models for Day-ahead and Imbalance Electricity Price Forecasting in Belgium", venue: EEM_2026, year: 2026, url: PAPER_URL + "u-x6o8ySG0sC" },
 ];
 
-const JOURNEY: { years: string; what: string; where: string; url?: string; also?: string }[] = [
+const JOURNEY: { years: string; what: string; where: string; url?: string }[] = [
   { years: "2025–now", what: "Data Scientist", where: "Gridual", url: "https://gridual.ai" },
-  { years: "2025–now", what: "Researcher", where: "ELECTA, KU Leuven", url: KU_LEUVEN_PROFILE },
+  { years: "2025–now", what: "Research Associate", where: "ELECTA, KU Leuven", url: KU_LEUVEN_PROFILE },
   { years: "2024–2025", what: "Advanced Master of Artificial Intelligence", where: "KU Leuven" },
-  { years: "2022–2024", what: "Master of Engineering: Energy", where: "KU Leuven", also: "Exchange semester, Polytechnique Montréal" },
+  { years: "2022–2024", what: "Master of Engineering: Energy", where: "KU Leuven, Polytechnique Montréal" },
   { years: "2019–2022", what: "Bachelor of Engineering: Electromechanics", where: "KU Leuven" },
 ];
 
@@ -149,7 +149,6 @@ export default function App() {
               <span>
                 <span className="font-medium">{j.what}</span>
                 <span className="text-muted">, {j.url ? <A href={j.url}>{j.where}</A> : j.where}</span>
-                {j.also && <span className="block text-muted">{j.also}</span>}
               </span>
             </li>
           ))}
