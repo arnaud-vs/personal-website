@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Playground from "./Playground";
 import ChessPuzzle from "./ChessPuzzle";
+import * as icons from "./icons";
 
 // ---- Content. Edit here. ----------------------------------------------------
 const KU_LEUVEN_PROFILE = "https://www.kuleuven.be/wieiswie/nl/person/00180559";
@@ -33,11 +34,18 @@ const PROJECTS = [
   },
 ];
 
-const SOCIAL = [
-  ["LinkedIn", "https://www.linkedin.com/in/arnaud-verstraeten-is-awesome"],
-  ["GitHub", "https://github.com/arnaud-vs"],
-  ["Hugging Face", "https://huggingface.co/open-predico"],
-  ["Scholar", SCHOLAR],
+const linkedin = (
+  <>
+    <rect x="1" y="1" width="22" height="22" rx="3" />
+    <text x="12" y="18" textAnchor="middle" fontSize="15" fontWeight="700" fill="#f4efe6">in</text>
+  </>
+);
+const path = (d: string) => <path d={d} />;
+const SOCIAL: [string, string, ReactNode][] = [
+  ["LinkedIn", "https://www.linkedin.com/in/arnaud-verstraeten-is-awesome", linkedin],
+  ["GitHub", "https://github.com/arnaud-vs", path(icons.github)],
+  ["Hugging Face", "https://huggingface.co/open-predico", path(icons.huggingface)],
+  ["Google Scholar", SCHOLAR, path(icons.googlescholar)],
 ];
 
 const SECTIONS = [
@@ -95,15 +103,19 @@ export default function App() {
       <header className="px-6 pb-8 pt-12 md:px-12 md:pt-16">
         <Monogram />
       </header>
-      <nav className="flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-rule px-6 py-4 md:px-12">
+      <nav className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-rule px-6 py-4 md:px-12">
         <ul className="flex flex-wrap gap-2">
-          {SECTIONS.map(([id, title]) => (
+          {SECTIONS.slice(0, 5).map(([id, title]) => (
             <li key={id}><a href={`#${id}`} className="pill">{title}</a></li>
           ))}
         </ul>
-        <ul className="flex flex-wrap gap-2">
-          {SOCIAL.map(([label, href]) => (
-            <li key={href}><a href={href} target="_blank" rel="noreferrer" className="pill">{label}</a></li>
+        <ul className="flex items-center gap-4">
+          {SOCIAL.map(([label, href, glyph]) => (
+            <li key={href}>
+              <a href={href} target="_blank" rel="noreferrer" aria-label={label} title={label} className="block text-muted transition-colors hover:text-ink">
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">{glyph}</svg>
+              </a>
+            </li>
           ))}
         </ul>
       </nav>
